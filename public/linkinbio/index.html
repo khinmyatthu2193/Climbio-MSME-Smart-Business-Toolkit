@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Link in Bio</title>
+  <meta name="color-scheme" content="light">
+  <style>
+    :root {
+      --brand1: #2563eb;
+      --brand2: #1e3a8a;
+      --bg1: #eef3ff;
+      --text1: #0f172a;
+      --text2: #475569;
+      --card: #ffffff;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+      background: linear-gradient(135deg, #f5f8ff 0%, #e7eeff 100%);
+      color: var(--text1);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--brand1), var(--brand2));
+      color: white;
+      padding: 40px 20px 60px;
+      position: relative;
+    }
+
+    header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      position: absolute;
+      left: 50%;
+      bottom: -50px;
+      transform: translateX(-50%);
+      background: white;
+    }
+
+    main {
+      padding: 70px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .about {
+      font-size: 0.95rem;
+      color: var(--text2);
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #f0f4ff;
+      box-shadow: inset 0 0 0 1px #e1e7ff, 0 6px 16px rgba(15, 23, 42, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 0 0 1px #d2ddff, 0 10px 20px rgba(15, 23, 42, 0.1);
+    }
+
+    .icon-btn img { width: 26px; height: 26px; }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--text2);
+      background: #f9fbff;
+      border: 1px solid #e0e7ff;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .offer {
+      background: linear-gradient(135deg, #fff3cd, #ffe9a7);
+      color: #92400e;
+      border: 1px solid #facc15;
+      font-weight: 600;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, var(--brand1), var(--brand2));
+      color: white;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      transition: transform 0.1s ease;
+    }
+    .cta:hover { transform: translateY(-1px); }
+
+    .website {
+      color: var(--brand2);
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: -4px;
+      display: inline-block;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <header>
+      <img id="bizImg" alt="Business logo" src="https://cdn-icons-png.flaticon.com/512/9068/9068774.png" />
+    </header>
+
+    <main>
+      <div>
+        <h1 id="bizName">Welcome</h1>
+        <p id="bizTagline" class="tagline hidden"></p>
+        <p id="bizAbout" class="about hidden"></p>
+      </div>
+
+      <div class="icons">
+        <a id="msgLink" class="icon-btn hidden" target="_blank" rel="noopener">
+          <img alt="Messenger" src="https://www.svgrepo.com/show/475666/messenger-color.svg" />
+        </a>
+        <a id="vibLink" class="icon-btn hidden" target="_blank" rel="noopener">
+          <img alt="Telegram" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" />
+        </a>
+        <a id="waLink" class="icon-btn hidden" target="_blank" rel="noopener">
+          <img alt="WhatsApp" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" />
+        </a>
+      </div>
+
+      <div id="timeBox" class="meta hidden"></div>
+      <div id="offerBox" class="meta offer hidden"></div>
+
+      <a id="catalogBtn" class="cta hidden" target="_blank" rel="noopener">🛍️ View Catalog</a>
+      <a id="websiteBtn" class="website hidden" target="_blank" rel="noopener">🌐 Visit Website</a>
+
+      <div id="locationBox" class="meta hidden"></div>
+
+      <footer>Powered by <strong>Climbio</strong></footer>
+    </main>
+  </section>
+
+  <script>
+    const qs = new URLSearchParams(location.search);
+    const get = (k) => (qs.get(k) || "").trim();
+
+    const byId = (id) => document.getElementById(id);
+    const show = (id, value, transform = (v) => v) => {
+      if (value) {
+        const el = byId(id);
+        el.textContent = transform(value);
+        el.classList.remove("hidden");
+      }
+    };
+    const showLink = (id, href) => {
+      if (href) {
+        const el = byId(id);
+        el.href = href.startsWith("http") ? href : "https://" + href;
+        el.classList.remove("hidden");
+      }
+    };
+
+    // Load parameters
+    const name = get("name");
+    const tagline = get("tagline");
+    const about = get("about");
+    const img = get("img");
+    const msg = get("msg");
+    const vib = get("vib");
+    const wa = get("wa");
+    const time = get("time");
+    const offer = get("offer");
+    const catalog = get("catalog");
+    const website = get("website");
+    const country = get("country");
+    const city = get("city");
+    const phone = get("phone");
+
+    // Fill content
+    if (img) byId("bizImg").src = img;
+    if (name) byId("bizName").textContent = name;
+    show("bizTagline", tagline);
+    show("bizAbout", about);
+    if (msg) showLink("msgLink", msg);
+    if (vib) showLink("vibLink", vib);
+    if (wa) showLink("waLink", wa);
+    show("timeBox", time, (v) => "🕒 " + v);
+    show("offerBox", offer, (v) => "🔥 " + v);
+    showLink("catalogBtn", catalog);
+    showLink("websiteBtn", website);
+
+    if (country || city || phone) {
+      const locText = [city, country, phone ? "📞 " + phone : ""]
+        .filter(Boolean)
+        .join(" · ");
+      show("locationBox", locText);
+    }
+  </script>
+</body>
+</html>

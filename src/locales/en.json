@@ -1,0 +1,12 @@
+{
+  "hello": "Hello",
+  "signin": "Sign in",
+  "signup": "Sign up",
+  "logout": "Log out",
+  "settings": "Settings",
+  "save": "Save",
+  "no_data": "No data",
+  "items_count": "{{count}} item",
+  "items_count_plural": "{{count}} items",
+  "Account":"Account"
+}

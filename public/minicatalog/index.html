@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Mini Catalog</title>
+
+  <!-- ✅ Firebase Hosting auto-inits your config -->
+  <script defer src="/__/firebase/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/init.js"></script>
+
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;padding:20px;background:#fafafa;color:#111}
+    h1{text-align:center;margin:6px 0 18px}
+    a{text-decoration:none;color:inherit}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+    .card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;transition:box-shadow .15s}
+    .card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .name{font-weight:700;margin:8px 0 4px}
+    .price{font-weight:700;color:#2563eb}
+    .muted{color:#666}
+    .back{display:inline-block;margin:8px 0 16px;color:#2563eb}
+    .detail{max-width:1000px;margin:0 auto}
+    .detail-body{display:grid;gap:20px;grid-template-columns:1fr}
+    .detail img{width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid #ddd}
+    .detail-info h2{margin:0 0 8px;font-size:28px}
+    .detail-info .price{font-size:20px;margin:6px 0 10px}
+    @media (min-width:820px){.detail-body{grid-template-columns:1.2fr 1fr;align-items:start}}
+  </style>
+</head>
+<body>
+  <h1>Mini Catalog</h1>
+  <div id="app">Loading...</div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // eslint-disable-next-line no-undef
+      const app = firebase.app();
+      // eslint-disable-next-line no-undef
+      const db  = firebase.firestore();
+
+      const params    = new URLSearchParams(location.search);
+      const ownerId   = params.get('ownerId');
+      const productId = params.get('id');
+
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;', "'":'&#39;'}[c]));
+
+      function cardHTML(doc) {
+        const p = doc.data();
+        const price = p.finalPrice ?? p.price ?? '';
+        const href  = `?ownerId=${encodeURIComponent(ownerId)}&id=${doc.id}`;
+        const img   = p.imageUrl ? `<img src="${p.imageUrl}" alt="${esc(p.name)}"/>` : '';
+        return `
+          <a class="card" href="${href}" aria-label="View ${esc(p.name)} details">
+            ${img}
+            <div class="name">${esc(p.name)}</div>
+            <div class="price">${esc(price)} ${price ? 'MMK' : ''}</div>
+          </a>
+        `;
+      }
+
+      async function renderList(uid) {
+        if (!uid) {
+          document.getElementById('app').innerHTML =
+            `<p>Add <code>?ownerId=YOUR_UID</code> to the URL.</p>`;
+          return;
+        }
+        try {
+          // Public list: if you use a "published" flag in rules, add .where('published','==',true)
+          const ref  = db.collection('users').doc(uid).collection('products');
+          const snap = await ref.orderBy('createdAt','desc').limit(100).get();
+          const cards = snap.docs.map(cardHTML).join('');
+          document.getElementById('app').innerHTML =
+            `<div class="grid">${cards || '<p>No products yet.</p>'}</div>`;
+        } catch (e) {
+          console.error(e);
+          document.getElementById('app').innerHTML =
+            `<p style="color:red">Failed to load products: ${e.message || e.code}</p>`;
+        }
+      }
+
+      async function renderDetail(uid, id) {
+        try {
+          const doc = await db.collection('users').doc(uid).collection('products').doc(id).get();
+          if (!doc.exists) throw new Error('Product not found');
+          const p = doc.data();
+          const price = p.finalPrice ?? p.price ?? '';
+
+          document.getElementById('app').innerHTML = `
+            <div class="detail">
+              <a class="back" href="?ownerId=${encodeURIComponent(uid)}">← Back to products</a>
+              <div class="detail-body">
+                ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${esc(p.name)}">` : ''}
+                <div class="detail-info">
+                  <h2>${esc(p.name)}</h2>
+                  <div class="price">${esc(price)} ${price ? 'MMK' : ''}</div>
+                  <p>${esc(p.description || 'No description.')}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        } catch (e) {
+          console.error(e);
+          document.getElementById('app').innerHTML =
+            `<p style="color:red">Could not load this product: ${e.message || e.code}</p>
+             <p><a class="back" href="?ownerId=${encodeURIComponent(uid)}">← Back to products</a></p>`;
+        }
+      }
+
+      if (productId) await renderDetail(ownerId, productId);
+      else await renderList(ownerId);
+    });
+  </script>
+</body>
+</html>
